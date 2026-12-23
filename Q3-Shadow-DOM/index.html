@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shadow DOM Security Sandbox</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Enterprise Payment Security Portal</h1>
+<p>Frugal Testing | Shadow DOM Automation</p>
+
+<enterprise-portal></enterprise-portal>
+
+<p id="result" role="status" aria-live="polite">
+    Awaiting authorization
+</p>
+
+<script>
+    function randomClass() {
+        return "obfuscated_" +
+            Math.random().toString(36).slice(2, 10);
+    }
+
+    customElements.define("security-sandbox",
+        class extends HTMLElement {
+            constructor() {
+                super();
+
+                const root = this.attachShadow({
+                    mode: "open"
+                });
+
+                root.innerHTML = `
+                    <style>
+                        button {
+                            padding: 16px 30px;
+                            background: #2563eb;
+                            color: white;
+                            border: none;
+                            border-radius: 8px;
+                            font-size: 18px;
+                            cursor: pointer;
+                        }
+                    </style>
+
+                    <button
+                        class="${randomClass()}"
+                        data-qa-state="unlocked-token">
+                        Authorize Ledger Funds
+                    </button>
+                `;
+
+                root.querySelector("button")
+                    .addEventListener("click", () => {
+                        document.getElementById("result")
+                            .textContent =
+                            "Authorization successful";
+                    });
+            }
+        }
+    );
+
+    customElements.define("payment-terminal",
+        class extends HTMLElement {
+            constructor() {
+                super();
+
+                const root = this.attachShadow({
+                    mode: "closed"
+                });
+
+                root.innerHTML =
+                    `<security-sandbox
+                        class="${randomClass()}">
+                    </security-sandbox>`;
+            }
+        }
+    );
+
+    customElements.define("enterprise-portal",
+        class extends HTMLElement {
+            constructor() {
+                super();
+
+                const root = this.attachShadow({
+                    mode: "open"
+                });
+
+                root.innerHTML =
+                    `<payment-terminal
+                        class="${randomClass()}">
+                    </payment-terminal>`;
+            }
+        }
+    );
+</script>
+
+</body>
+</html>

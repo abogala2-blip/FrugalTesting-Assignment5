@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Frugal Testing - Canvas Simulator</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        canvas {
+            background: #1e293b;
+            border: 2px solid #475569;
+            border-radius: 12px;
+        }
+
+        #status {
+            color: #38bdf8;
+        }
+
+        #error {
+            color: #f87171;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Real-Time Canvas Trading Simulator</h1>
+    <p>Frugal Testing | AI-Native Automation</p>
+
+    <h3 id="status">Connecting...</h3>
+
+    <canvas id="market" width="600" height="350"></canvas>
+
+    <h3 id="balance">Balance: --</h3>
+
+    <p id="error" role="alert"></p>
+
+    <p id="result">Waiting for interaction</p>
+
+    <script src="canvas.js"></script>
+</body>
+</html>
